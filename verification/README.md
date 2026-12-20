@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `d4c03cc43228d8bdd66bce2b4462e6dd6c4fe88d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `1c0ae04865a747ccd27139bb859fb47f68e56554`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Pandoc 风格文档中间树 (Header/Para/Bullet) 构建与目标格式转换（markdown/html/plain），拒绝未知目标格式与非法节点类型。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 15 个，为假的有 17 个。
 - 输入边界为覆盖 3 种合法目标格式 + 1 种非法格式、节点类型与标题层级校验共 32 组样本。
