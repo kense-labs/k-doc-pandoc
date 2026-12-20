@@ -1,0 +1,8 @@
+{
+  "scope": "Pandoc 风格文档中间树 (Header/Para/Bullet) 构建与目标格式转换（markdown/html/plain），拒绝未知目标格式与非法节点类型。",
+  "domain": "覆盖 3 种合法目标格式 + 1 种非法格式、节点类型与标题层级校验共 32 组样本。",
+  "mutant": [
+    "if node.kind == 1 && (node.level < 1 || node.level > 6) {",
+    "if node.kind == 1 && (node.level < 0 || node.level > 6) {"
+  ]
+}
