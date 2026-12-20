@@ -1,4 +1,4 @@
-namespace core;
+namespace doc_pandoc_core;
 
 import std;
 

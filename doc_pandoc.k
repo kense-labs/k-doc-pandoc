@@ -1,7 +1,7 @@
 namespace doc_pandoc;
 
 import std;
-import .internal.core;
+import .internal.doc_pandoc_core;
 
 // kind: 1=Header, 2=Para, 3=Bullet
 struct AstNode {
@@ -37,7 +37,7 @@ fn add_node(doc: AstDoc&, kind: i64, level: i64, text: const u8[:]) -> bool {
 }
 
 fn convert_tree(doc: AstDoc&, target: const u8[:], out: ConvertOut&) -> i64 {
-    let fmt = core::target_code(target);
+    let fmt = doc_pandoc_core::target_code(target);
     if fmt == 0 {
         return 1;
     }
