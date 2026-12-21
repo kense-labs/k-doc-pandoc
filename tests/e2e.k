@@ -32,5 +32,11 @@ fn main() {
     assert(doc_pandoc::convert_tree(big_doc, "html", out) == 3);
     assert(doc_pandoc::pandoc_diagnostic(2) == "invalid_ast_node");
     assert(doc_pandoc::pandoc_diagnostic(3) == "output_overflow");
+    assert(doc_pandoc::is_supported_target("markdown") && doc_pandoc::is_supported_target("html") && !doc_pandoc::is_supported_target("docx"));
+    assert(doc_pandoc::count_by_kind(doc, 1) == 1 && doc_pandoc::count_by_kind(doc, 2) == 1 && doc_pandoc::count_by_kind(doc, 3) == 1);
+    assert(doc_pandoc::validate_doc(doc) == 0 && doc_pandoc::validate_doc(bad_k) == 2);
+    var parsed = doc_pandoc::AstDoc { .. };
+    assert(doc_pandoc::parse_markdown("## API\nPure K\n- Fast", parsed) == 0 && parsed.count == 3);
+    assert(doc_pandoc::convert_tree(parsed, "html", out) == 0 && out.rendered[..] == "<h2>API</h2>\n<p>Pure K</p>\n<li>Fast</li>");
     print("E2E OK");
 }

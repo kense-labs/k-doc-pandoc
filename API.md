@@ -3,8 +3,13 @@
 建议导入名为 `doc_pandoc`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-convert_tree(input, options) -> Result
-pandoc_diagnostic(error) -> Diagnostic
+add_node(doc, kind, level, text) -> bool
+convert_tree(doc, target, out) -> i64
+is_supported_target(target) -> bool
+count_by_kind(doc, kind) -> i64
+validate_doc(doc) -> i64
+parse_markdown(md, out) -> i64
+pandoc_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

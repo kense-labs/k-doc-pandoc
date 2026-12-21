@@ -2,6 +2,11 @@
 
 All notable changes to `k-doc-pandoc` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `is_supported_target`, `count_by_kind`, `validate_doc`, and `parse_markdown` public APIs with E2E tests and verification model coverage.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

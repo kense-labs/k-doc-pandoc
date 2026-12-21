@@ -23,4 +23,14 @@ fn main() {
             }
         }
     }
+    var pdoc = doc_pandoc::AstDoc { .. };
+    var pout = doc_pandoc::ConvertOut { .. };
+    let ok_api = doc_pandoc::is_supported_target("html")
+        && !doc_pandoc::is_supported_target("pdf")
+        && doc_pandoc::parse_markdown("# H\nP\n- B", pdoc) == 0
+        && doc_pandoc::validate_doc(pdoc) == 0
+        && doc_pandoc::count_by_kind(pdoc, 1) == 1
+        && doc_pandoc::convert_tree(pdoc, "html", pout) == 0
+        && pout.rendered[..] == "<h1>H</h1>\n<p>P</p>\n<li>B</li>";
+    law(idx, true, ok_api, ok_api);
 }
