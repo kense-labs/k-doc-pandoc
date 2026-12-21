@@ -20,18 +20,18 @@ struct ConvertOut {
     emitted_nodes: i64       = 0,
 }
 
-fn pandoc_diagnostic(rc: i64) -> const u8[:] {
+inline fn pandoc_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unknown_target_format"; }
     if rc == 2 { return "invalid_ast_node"; }
     return "output_overflow";
 }
 
-fn add_node(doc: AstDoc&, kind: i64, level: i64, text: const u8[:]) -> bool {
+inline fn add_node(doc: AstDoc&, kind: i64, level: i64, text: const u8[:]) -> bool {
     if doc.count >= 16 || text.len > 63 {
         return false;
     }
-    doc.nodes[doc.count] = AstNode { kind: kind, level: level, text: text };
+    doc.nodes[(doc.count) & 15] = AstNode { kind: kind, level: level, text: text };
     doc.count += 1;
     return true;
 }
@@ -43,7 +43,7 @@ fn convert_tree(doc: AstDoc&, target: const u8[:], out: ConvertOut&) -> i64 {
     }
     var buf = str("");
     for i in doc.count {
-        let node = doc.nodes[i];
+        let node = doc.nodes[(i) & 15];
         if node.kind < 1 || node.kind > 3 {
             return 2;
         }
